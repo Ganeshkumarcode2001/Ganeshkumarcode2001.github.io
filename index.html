@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganesh Kumar C.A - Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .skill-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .swiper-pagination-bullet-active {
+            background: #667eea !important;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="1" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="1" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-lg" data-aos="fade-down">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold gradient-text">Ganesh Kumar C.A</h1>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-purple-600 transition-colors">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-purple-600 transition-colors">About</a>
+                    <a href="#education" class="text-gray-700 hover:text-purple-600 transition-colors">Education</a>
+                    <a href="#skills" class="text-gray-700 hover:text-purple-600 transition-colors">Skills</a>
+                    <a href="#projects" class="text-gray-700 hover:text-purple-600 transition-colors">Projects</a>
+                    <a href="#contact" class="text-gray-700 hover:text-purple-600 transition-colors">Contact</a>
+                </div>
+                <button class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center text-white relative">
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="floating" data-aos="zoom-in" data-aos-duration="1000">
+                <div class="w-48 h-48 mx-auto mb-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
+                    <i class="fas fa-user text-6xl text-white"></i>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6" data-aos="fade-up" data-aos-delay="200">
+                GANESH KUMAR C.A
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90" data-aos="fade-up" data-aos-delay="400">
+                Full Stack Developer & MBA Graduate
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="600">
+                <a href="#contact" class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                    Get In Touch
+                </a>
+                <a href="#projects" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition-colors">
+                    View Projects
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 gradient-text" data-aos="fade-up">About Me</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl p-8 card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="w-64 h-64 bg-gradient-to-br from-purple-400 to-pink-400 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-code text-6xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-4 text-gray-800">Full Stack Developer</h3>
+                            <p class="text-gray-600 leading-relaxed mb-6">
+                                I'm a passionate Full Stack Developer with a strong educational background in both technology and business. 
+                                With my MBA and Computer Applications degree, I bring a unique blend of technical expertise and business acumen 
+                                to every project I work on.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed">
+                                I specialize in creating modern, responsive web applications using cutting-edge technologies. 
+                                My goal is to build solutions that not only look great but also provide exceptional user experiences 
+                                and drive business value.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 gradient-text" data-aos="fade-up">Education</h2>
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- MBA -->
+                    <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-8 card-hover" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-graduation-cap text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">PG-MBA</h3>
+                        <p class="text-purple-600 font-semibold mb-2">Sri Krishna College of Technology</p>
+                        <p class="text-gray-600 mb-4">2025</p>
+                        <div class="bg-white rounded-lg p-3">
+                            <span class="text-2xl font-bold text-green-600">7.3 CGPA</span>
+                        </div>
+                    </div>
+
+                    <!-- B.COM CA -->
+                    <div class="bg-gradient-to-br from-green-50 to-blue-50 rounded-2xl p-8 card-hover" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-blue-500 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-laptop-code text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">UG-B.COM CA</h3>
+                        <p class="text-green-600 font-semibold mb-2">Sri Krishna Arts And Science College</p>
+                        <p class="text-gray-600 mb-4">2023</p>
+                        <div class="bg-white rounded-lg p-3">
+                            <span class="text-2xl font-bold text-green-600">7.5 CGPA</span>
+                        </div>
+                    </div>
+
+                    <!-- School -->
+                    <div class="bg-gradient-to-br from-pink-50 to-orange-50 rounded-2xl p-8 card-hover" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-orange-500 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-school text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Higher Secondary</h3>
+                        <p class="text-pink-600 font-semibold mb-2">Nirmala Matha Convent Metric Hr Sec School</p>
+                        <div class="space-y-2">
+                            <div class="bg-white rounded-lg p-2">
+                                <span class="text-sm text-gray-600">12th:</span>
+                                <span class="font-bold text-orange-600 ml-2">63%</span>
+                            </div>
+                            <div class="bg-white rounded-lg p-2">
+                                <span class="text-sm text-gray-600">10th:</span>
+                                <span class="font-bold text-orange-600 ml-2">72%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 gradient-text" data-aos="fade-up">Skills</h2>
+            <div class="max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper skillsSwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="skill-card">
+                                <i class="fab fa-cuttlefish text-4xl mb-4"></i>
+                                <h3 class="text-xl font-bold">C++</h3>
+                                <p class="text-sm opacity-90">Programming Language</p>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="skill-card" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                                <i class="fab fa-html5 text-4xl mb-4"></i>
+                                <h3 class="text-xl font-bold">HTML</h3>
+                                <p class="text-sm opacity-90">Markup Language</p>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="skill-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                                <i class="fab fa-css3-alt text-4xl mb-4"></i>
+                                <h3 class="text-xl font-bold">CSS</h3>
+                                <p class="text-sm opacity-90">Styling</p>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="skill-card" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                                <i class="fab fa-js-square text-4xl mb-4"></i>
+                                <h3 class="text-xl font-bold">JavaScript</h3>
+                                <p class="text-sm opacity-90">Programming Language</p>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="skill-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <i class="fab fa-react text-4xl mb-4"></i>
+                                <h3 class="text-xl font-bold">React</h3>
+                                <p class="text-sm opacity-90">Frontend Framework</p>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="skill-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <i class="fab fa-bootstrap text-4xl mb-4"></i>
+                                <h3 class="text-xl font-bold">Bootstrap</h3>
+                                <p class="text-sm opacity-90">CSS Framework</p>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="skill-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                <i class="fas fa-database text-4xl mb-4"></i>
+                                <h3 class="text-xl font-bold">MySQL</h3>
+                                <p class="text-sm opacity-90">Database</p>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="skill-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                                <i class="fas fa-file-excel text-4xl mb-4"></i>
+                                <h3 class="text-xl font-bold">Excel</h3>
+                                <p class="text-sm opacity-90">Data Analysis</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination mt-8"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 gradient-text" data-aos="fade-up">Projects</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="w-64 h-64 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-motorcycle text-6xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-4 text-gray-800">Rapido Website</h3>
+                            <p class="text-gray-600 leading-relaxed mb-6">
+                                Developed a comprehensive website for Rapido, a popular ride-sharing platform. 
+                                The project involved creating a user-friendly interface with modern design principles, 
+                                responsive layouts, and interactive features to enhance user experience.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">HTML</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">CSS</span>
+                                <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">JavaScript</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Responsive Design</span>
+                            </div>
+                            <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition-all">
+                                View Project
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 gradient-bg text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16" data-aos="fade-up">Get In Touch</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div data-aos="fade-right">
+                        <h3 class="text-2xl font-bold mb-6">Let's Connect</h3>
+                        <p class="text-lg opacity-90 mb-8">
+                            I'm always interested in new opportunities and exciting projects. 
+                            Feel free to reach out if you'd like to work together!
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold">Email</p>
+                                    <a href="mailto:c.a.ganeshkumar2001@gmail.com?subject=Inquiry%20from%20Portfolio&body=Hi%2C%20Ganesh%20Kumar%20i%20am%20writting%20this%20about" 
+                                       class="opacity-90 hover:opacity-100 transition-opacity">
+                                        c.a.ganeshkumar2001@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                                    <i class="fab fa-linkedin text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold">LinkedIn</p>
+                                    <a href="https://www.linkedin.com/in/ganesh-kumar-c-a-73149a297?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" 
+                                       target="_blank" rel="noopener noreferrer"
+                                       class="opacity-90 hover:opacity-100 transition-opacity">
+                                        Connect with me
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-aos="fade-left">
+                        <form class="space-y-6" onsubmit="handleSubmit(event)">
+                            <div>
+                                <input type="text" placeholder="Your Name" required
+                                       class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/70 focus:outline-none focus:border-white/50">
+                            </div>
+                            <div>
+                                <input type="email" placeholder="Your Email" required
+                                       class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/70 focus:outline-none focus:border-white/50">
+                            </div>
+                            <div>
+                                <textarea placeholder="Your Message" rows="5" required
+                                          class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/70 focus:outline-none focus:border-white/50 resize-none"></textarea>
+                            </div>
+                            <button type="submit" 
+                                    class="w-full bg-white text-purple-600 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold gradient-text">Ganesh Kumar C.A</h3>
+                    <p class="text-gray-400 mt-2">Full Stack Developer</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <div class="flex gap-4">
+                        <a href="mailto:c.a.ganeshkumar2001@gmail.com?subject=Inquiry%20from%20Portfolio&body=Hi%2C%20Ganesh%20Kumar%20i%20am%20writting%20this%20about" 
+                           class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition-colors">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/ganesh-kumar-c-a-73149a297?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                    <button onclick="downloadResume()" 
+                            class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-2 rounded-full font-semibold hover:shadow-lg transition-all">
+                        <i class="fas fa-download mr-2"></i>
+                        Download Resume
+                    </button>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Ganesh Kumar C.A. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Initialize Swiper
+        const swiper = new Swiper('.skillsSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                },
+                768: {
+                    slidesPerView: 3,
+                },
+                1024: {
+                    slidesPerView: 4,
+                }
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const name = formData.get('name') || event.target.querySelector('input[placeholder="Your Name"]').value;
+            const email = formData.get('email') || event.target.querySelector('input[placeholder="Your Email"]').value;
+            const message = formData.get('message') || event.target.querySelector('textarea').value;
+            
+            // Create mailto link with form data
+            const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+            const mailtoLink = `mailto:c.a.ganeshkumar2001@gmail.com?subject=${subject}&body=${body}`;
+            
+            window.open(mailtoLink, '_blank');
+            
+            // Reset form
+            event.target.reset();
+            
+            // Show success message
+            alert('Thank you for your message! Your email client should open now.');
+        }
+
+        // Resume download function
+        function downloadResume() {
+            // Create a sample resume content
+            const resumeContent = `
+GANESH KUMAR C.A
+Full Stack Developer
+Email: c.a.ganeshkumar2001@gmail.com
+LinkedIn: https://www.linkedin.com/in/ganesh-kumar-c-a-73149a297
+
+EDUCATION:
+• PG-MBA - Sri Krishna College of Technology (2025) - 7.3 CGPA
+• UG-B.COM CA - Sri Krishna Arts And Science College (2023) - 7.5 CGPA
+• Higher Secondary - Nirmala Matha Convent Metric Hr Sec School - 12th: 63%, 10th: 72%
+
+SKILLS:
+• Programming: C++, JavaScript
+• Web Technologies: HTML, CSS, React, Bootstrap
+• Database: MySQL
+• Tools: Excel
+
+PROJECTS:
+• Rapido Website - Developed comprehensive website with modern design and responsive layouts
+
+CONTACT:
+Email: c.a.ganeshkumar2001@gmail.com
+LinkedIn: https://www.linkedin.com/in/ganesh-kumar-c-a-73149a297
+            `;
+            
+            const blob = new Blob([resumeContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Ganesh_Kumar_CA_Resume.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Mobile menu toggle
+        document.querySelector('.md\\:hidden button').addEventListener('click', function() {
+            const menu = document.querySelector('.md\\:flex');
+            menu.classList.toggle('hidden');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9858706047c4c190',t:'MTc1ODk0OTI0My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
